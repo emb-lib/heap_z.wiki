@@ -52,4 +52,34 @@ struct heap_guard_rtos
 
 ### Heap configuration file
 
+Heap configuration file is required to supply heap manager with heap guard type code. The file has predefined name (`heapcfg.h`) because configuration file is included in `heap.h`. Typically, the file contains guard type definition[s] and `heap_guard` alias:
 
+```C++
+#ifndef HEAP_CONFIG_H
+#define HEAP_CONFIG_H
+
+struct heap_guard_default {...};
+struct heap_guard_rtos {...};
+...
+//typedef heap_guard_default heap_guard;
+typedef heap_guard_rtos heap_guard;
+
+#endif // HEAP_CONFIG_H
+```
+
+Alias `heap_guard` required because this is predefined template parameter name.
+
+### scmRTOS configuration
+
+`scmRTOS` offers OS::TMutex interprocess communication service (ICS) that has `lock()`/`unlock()` function-member pair itself, therefore, there is no need in additional guard type definition. Heap configuration file in case of `scmRTOS` looks like:
+
+```C++
+#ifndef HEAP_CONFIG_H
+#define HEAP_CONFIG_H
+
+#include <scmRTOS.h>
+
+typedef OS::TMutex  heap_guard;
+
+#endif // HEAP_CONFIG_H
+```
