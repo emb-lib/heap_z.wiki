@@ -6,7 +6,9 @@ Heap manager requires a special guard object to project heap management when usi
 
 ## Implementation
 
-Technically, the guard configuration is carried out on base of C++ template instantiation. Heap manager implemented as C++ template with template parameter `heap_guard`:
+### General
+
+Technically, the guard configuration is carried out on base of C++ template instantiation. Heap manager implemented as C++ template with template parameter `guard`:
 
 ```C++
 template <typename guard>
@@ -21,6 +23,8 @@ private:
 
 Before including heap manager in the application program the user has to implement guard type as user-defined class/struct. The only requirement is the guard type must have two function-members to lock and unlock access to heap manager internals. 
 
+### Single-thread guard
+
 The simplest guard type is C++ struct that has two empty function-members:
 
 ```C++
@@ -31,3 +35,21 @@ struct heap_guard_default
 };
 ```
 This guard does nothing and is suitable for single-thread programs. 
+
+### RTOS guard
+
+There is more complex guard type required with using of RTOS. Usually, the most appropriate RTOS service for this goal is mutual exclusion semaphore - mutex. Lets some RTOS has mutex containing functions `mutex_acquire` and `mutex_release` to lock simultaneous access to some resource. Therefore, the guard type implementation can be the following:
+
+```C++
+struct heap_guard_rtos
+{
+    <RTOS mutex stuff declaration>;
+
+    void lock()   { mutex_acquire(); }
+    void unlock() { mutex_release(); }
+};
+```
+
+### Heap configuration file
+
+
