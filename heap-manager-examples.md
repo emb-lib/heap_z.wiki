@@ -33,7 +33,3 @@ heap<heap_guard> Heap(HeapPool);
 ```
 
 Note, that object name `Heap` and template parameter name `heap_guard` are predefined and cannot be changed by user.  
-
-<hr>
-<a name="footnote1"></a>[1] Memory pool can be placed anywhere in memory, not in separate section only.
-
