@@ -41,6 +41,8 @@ This guard does nothing and is suitable for single-thread programs.
 There is more complex guard type required with using of RTOS. Usually, the most appropriate RTOS service for this goal is mutual exclusion semaphore - mutex. Lets some RTOS has mutex containing functions `mutex_acquire` and `mutex_release` to lock simultaneous access to some resource. Therefore, the guard type implementation can be the following:
 
 ```C++
+#include <rtos_header_file.h>
+
 struct heap_guard_rtos
 {
     <RTOS mutex stuff declaration>;
