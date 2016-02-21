@@ -1,7 +1,6 @@
-# heap_z
-Lightweight and fast free memory manager suitable for embedded applications
+# Some usage examples
 
-## Usage
+## Memory pool declaration
 At first, memory pool must be declared, for example:
 
 ```C
@@ -9,27 +8,31 @@ At first, memory pool must be declared, for example:
 
 uint32_t HeapPool[4096/sizeof(uint32_t)];
 ```
-Another example:
+
+Heap pool may have any language-supported name.
+
+Another example - placing heap pool in separate memory section:
 
 ```C
 __attribute__((section(".heap")))
 uint32_t HeapPool[ 4096/sizeof(uint32_t) ];
 ```
-Memory pool located in the section '.heap' <sup>[1](#footnote1)</sup>.
 
+## Heap configuration file
 
-The second, declare heap object:
+Heap configuration file `heapcfg.h` must be created and added to the user project. See [thread-safe guard page](https://github.com/emb-lib/heap_z/wiki/thread-safe-guard-configuration) for more details.
+
+## Heap object declaration
 
 ```C++
-heap Heap(HeapPool, sizeof(HeapPool));
+heap<heap_guard> Heap(HeapPool, sizeof(HeapPool));
 ```
 Or if memory pool object declared in the same scope (i.e. type and size of the object are known), there is more short alternative:
 ```C++
-heap Heap(HeapPool);
+heap<heap_guard> Heap(HeapPool);
 ```
 
-
-That's all, heap functions (malloc(), free(), new , delete etc.) can be used in ordinary manner.
+Note, that object name `Heap` and template parameter name `heap_guard` are predefined and cannot be changed by user.  
 
 <hr>
 <a name="footnote1"></a>[1] Memory pool can be placed anywhere in memory, not in separate section only.
