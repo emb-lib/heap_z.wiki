@@ -12,5 +12,5 @@ Thread-safe support [details](https://github.com/emb-lib/heap_z/wiki/thread-safe
 
 # Examples
 
-There are some [usage examples](https://github.com/emb-lib/heap_z/wiki/heap-manager-examples/_edit)
+There are some [usage examples](https://github.com/emb-lib/heap_z/wiki/heap-manager-examples)
 
