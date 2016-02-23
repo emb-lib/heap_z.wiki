@@ -8,7 +8,7 @@ Heap manager requires a special guard object to protect the heap when using in m
 
 ### General
 
-Technically, the guard configuration is carried out on base of C++ template instantiation. Heap manager implemented as C++ template with template parameter `guard`:
+Technically, the guard configuration is carried out by C++ template instantiation. Heap manager implemented as C++ template with template parameter `guard`:
 
 ```C++
 template <typename guard>
@@ -17,7 +17,7 @@ class heap
 ...
 private:
 ...
-    guard Mutex;           // thread-safe support 
+    guard Guard;           // thread-safe support 
 ...
 ```
 
