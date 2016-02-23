@@ -73,7 +73,7 @@ Alias `heap_guard` required because this is predefined template parameter name.
 
 ### scmRTOS configuration
 
-[scmRTOS][1] offers `OS::TMutex` interprocess communication service (IPC) that has `lock()`/`unlock()` function-member pair itself, therefore, there is no need in additional guard type definition. Heap configuration file in case of `scmRTOS` looks like:
+[scmRTOS][1] offers `OS::TMutex` interprocess communication service (IPCS) that has `lock()`/`unlock()` function-member pair itself, therefore, there is no need in additional guard type definition. Heap configuration file in case of `scmRTOS` looks like:
 
 ```C++
 #ifndef HEAP_CONFIG_H
