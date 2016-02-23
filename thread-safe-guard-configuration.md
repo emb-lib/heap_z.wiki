@@ -54,7 +54,7 @@ struct heap_guard_rtos
 
 ### Heap configuration file
 
-Heap configuration file is required to supply heap manager with heap guard type code. The file has predefined name (`heapcfg.h`) because configuration file is included in `heap.h`. Typically, the file contains guard type definition[s] and `heap_guard` alias:
+Heap configuration file is required to supply heap manager with heap guard type definition. The file has predefined name (`heapcfg.h`) because configuration file is included in `heap.h`. Typically, the file contains guard type definition[s] and `heap_guard` alias:
 
 ```C++
 #ifndef HEAP_CONFIG_H
