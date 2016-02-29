@@ -33,10 +33,10 @@ heap::manager<heap_guard> heap::Manager(HeapPool);
 
 ## Alternative way to declare heap pool
 
-Internally, heap pool is an array of `int` type. This comes from alignment requirements on target platform. The user can declare heap pool in C-language manner:
+Internally, heap pool is an array of `int` type. This comes from alignment requirements on target platform. The user can declare heap pool in C-language manner, for example:
 
 ```C
-uint32_t HeapPool[ 4096/sizeof(uint32_t) ];
+int HeapPool[ 4096/sizeof(int) ];
 
 ```
 
