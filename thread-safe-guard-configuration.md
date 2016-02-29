@@ -11,8 +11,11 @@ Heap manager requires a special guard object to protect the heap when using in m
 Technically, the guard configuration is carried out by C++ template instantiation. Heap manager implemented as C++ template with template parameter `guard`:
 
 ```C++
+namespace heap 
+{
+
 template <typename guard>
-class heap 
+class manager 
 {
 ...
 private:
