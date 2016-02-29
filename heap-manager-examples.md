@@ -16,7 +16,7 @@ Another example - placing heap pool in separate memory section:
 
 ```C
 __attribute__((section(".heap")))
-uint32_t HeapPool[ 4096/sizeof(uint32_t) ];
+heap::pool<4096> HeapPool;   // size in bytes
 ```
 
 ## Heap configuration file
