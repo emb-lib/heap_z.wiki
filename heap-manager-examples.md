@@ -50,6 +50,12 @@ Or if memory pool object declared in the same scope (i.e. type and size of the o
 ```C++
 heap::manager<heap_guard> heap::manager(HeapPool);
 ```
+Or memory pool can be declared as _properly aligned_ external raw memory array:
+```C++
+extern void * const Heap_pool_start;
+extern size_t const Heap_pool_size;
+heap::manager<heap_guard> heap::manager(Heap_pool_start, Heap_pool_size);
+```
 
 The recommended approach is to use `heap::pool<>` because it is less error-prone.
 
