@@ -1,12 +1,13 @@
 # Some usage examples
 
 ## Memory pool declaration
-At first, memory pool must be declared, for example:
+At first, memory pool must be declared, for example (all heap stuff placed in namespace `heap`):
 
-```C
+```C++
 #include <stdint.h>
+#include <heap.h>
 
-uint32_t HeapPool[4096/sizeof(uint32_t)];
+heap::pool<4096> HeapPool;   // size in bytes
 ```
 
 Heap pool may have any language-supported name.
@@ -22,14 +23,32 @@ uint32_t HeapPool[ 4096/sizeof(uint32_t) ];
 
 Heap configuration file `heapcfg.h` must be created and added to the user project. See [thread-safe guard page](https://github.com/emb-lib/heap_z/wiki/thread-safe-guard-configuration) for more details.
 
-## Heap object declaration
+## Heap Manager object declaration
 
 ```C++
-heap<heap_guard> Heap(HeapPool, sizeof(HeapPool));
+heap::manager<heap_guard> heap::Manager(HeapPool);
 ```
+
+## Alternative way to declare heap pool
+
+Internally, heap pool is an array of `int` type. This comes from alignment requirements on target platform. The user can declare heap pool in C-language manner:
+
+```C
+uint32_t HeapPool[ 4096/sizeof(uint32_t) ];
+
+```
+
+In this case heap manager declaration looks like:
+
+```C++
+heap::manager<heap_guard> heap::Manager(HeapPool, sizeof(HeapPool));
+```
+
 Or if memory pool object declared in the same scope (i.e. type and size of the object are known), there is more short alternative:
 ```C++
-heap<heap_guard> Heap(HeapPool);
+heap::manager<heap_guard> heap::manager(HeapPool);
 ```
 
-Note, that object name `Heap` and template parameter name `heap_guard` are predefined and cannot be changed by user.  
+The recommended approach is to use `heap::pool<>` because it is less error-prone.
+
+Note, that object name `heap::Manager` and template parameter name `heap_guard` are predefined and cannot be changed by user.  
