@@ -25,6 +25,8 @@ Heap configuration file `heapcfg.h` must be created and added to the user projec
 
 ## Heap Manager object declaration
 
+Heap manager can be declared in any user's source file as template-class object with `HeapPool` argument:
+
 ```C++
 heap::manager<heap_guard> heap::Manager(HeapPool);
 ```
